@@ -1,0 +1,112 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 700" width="1200" height="700" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" role="img" aria-labelledby="title desc">
+  <title id="title">State Hansard pipeline (New South Wales)</title>
+  <desc id="desc">A left-to-right pipeline: the NSW Parliament's API, fetch-nsw.rb, the orig folder of saved files, hansard:load-nsw, the twfy database. A second lane feeds the members: two hand-kept CSV files in the parser repository, hansard:load-nsw-members, and the same database. The State parliaments pages read the database. A draft transcript is marked in event.json as Uncorrected and stored in hansard.proof. State debates are not yet searched, not read by TheyVoteForYou, and nothing runs the pipeline on a schedule.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="#334155"/>
+    </marker>
+  </defs>
+  <rect width="1200" height="700" fill="#ffffff"/>
+
+  <text x="30" y="36" font-size="22" font-weight="700" fill="#0f172a">State Hansard pipeline (New South Wales)</text>
+  <text x="30" y="58" font-size="13" fill="#475569">From the NSW Parliament's API to the OpenAustralia database and the State parliaments pages</text>
+
+  <!-- step labels above the arrows -->
+  <g font-size="12" fill="#475569" text-anchor="middle">
+    <text x="265" y="96">fetch-nsw.rb</text>
+    <text x="265" y="112">saves every response untouched</text>
+    <text x="565" y="96">hansard:load-nsw</text>
+    <text x="565" y="112">reads the saved files</text>
+    <text x="865" y="96">replaces each day as a whole</text>
+    <text x="865" y="112">and records draft or final</text>
+  </g>
+
+  <!-- arrows, row 1 -->
+  <g stroke="#334155" stroke-width="2" fill="none" marker-end="url(#arrow)">
+    <path d="M200 185 H328"/>
+    <path d="M500 185 H628"/>
+    <path d="M800 185 H928"/>
+  </g>
+
+  <!-- nodes, row 1 -->
+  <g stroke-width="2">
+    <rect x="30" y="150" width="170" height="70" rx="8" fill="#e2e8f0" stroke="#475569"/>
+    <rect x="330" y="150" width="170" height="70" rx="8" fill="#ccfbf1" stroke="#0f766e"/>
+    <rect x="630" y="150" width="170" height="70" rx="8" fill="#ede9fe" stroke="#6d28d9"/>
+    <rect x="930" y="150" width="170" height="70" rx="8" fill="#0f172a" stroke="#0f172a"/>
+  </g>
+  <g font-size="18" font-weight="700" text-anchor="middle" fill="#0f172a">
+    <text x="115" y="180">NSW Parliament</text>
+    <text x="115" y="202">API</text>
+    <text x="415" y="192">orig/</text>
+    <text x="715" y="180">hansard:</text>
+    <text x="715" y="202">load-nsw</text>
+    <text x="1015" y="186" fill="#ffffff">twfy</text>
+    <text x="1015" y="206" fill="#ffffff">database</text>
+  </g>
+
+  <!-- what each node is, row 1 -->
+  <g font-size="12" fill="#475569" text-anchor="middle">
+    <text x="115" y="244">api.parliament.nsw.gov.au</text>
+    <text x="115" y="260">sitting days, tables of contents,</text>
+    <text x="115" y="276">one request for each topic</text>
+    <text x="415" y="244">one folder for each chamber</text>
+    <text x="415" y="260">and sitting day: event.json,</text>
+    <text x="415" y="276">toc.xml, fragments/ID.xml</text>
+    <text x="715" y="244">NswDayLoader, NswFragmentParser</text>
+    <text x="715" y="260">headings, speeches, procedural text</text>
+    <text x="715" y="276">speaker from the member id in the markup</text>
+    <text x="1015" y="126">hansard, epobject, member</text>
+    <text x="1015" y="142">gids: prefix.date.topic.position</text>
+  </g>
+
+  <!-- members lane -->
+  <g stroke="#334155" stroke-width="2" fill="none" marker-end="url(#arrow)">
+    <path d="M500 375 H628"/>
+    <path d="M800 375 H1000 V224"/>
+  </g>
+  <g stroke-width="2">
+    <rect x="330" y="340" width="170" height="70" rx="8" fill="#ccfbf1" stroke="#0f766e"/>
+    <rect x="630" y="340" width="170" height="70" rx="8" fill="#ede9fe" stroke="#6d28d9"/>
+  </g>
+  <g font-size="18" font-weight="700" text-anchor="middle" fill="#0f172a">
+    <text x="415" y="370">data/nsw</text>
+    <text x="415" y="392">CSV files</text>
+    <text x="715" y="370">hansard:</text>
+    <text x="715" y="392">load-nsw-members</text>
+  </g>
+  <g font-size="12" fill="#475569" text-anchor="middle">
+    <text x="415" y="434">people.csv and members.csv, kept by hand</text>
+    <text x="415" y="450">in the parser repository: who sat, in which</text>
+    <text x="415" y="466">chamber, party, and why a period ended</text>
+    <text x="715" y="434">one row for each period of service,</text>
+    <text x="715" y="450">keyed by the NSW member id. It checks</text>
+    <text x="715" y="466">both files first and saves nothing</text>
+    <text x="715" y="482">if a line is wrong</text>
+  </g>
+
+  <!-- the pages -->
+  <path d="M1080 224 V518" stroke="#334155" stroke-width="2" fill="none" marker-end="url(#arrow)"/>
+  <rect x="930" y="520" width="170" height="70" rx="8" fill="#ccfbf1" stroke="#0f766e" stroke-width="2"/>
+  <g font-size="18" font-weight="700" text-anchor="middle" fill="#0f172a">
+    <text x="1015" y="550">/states</text>
+    <text x="1015" y="572">pages</text>
+  </g>
+  <g font-size="12" fill="#475569" text-anchor="middle">
+    <text x="1015" y="614">behind the State parliaments flag:</text>
+    <text x="1015" y="630">houses, days, topics, members,</text>
+    <text x="1015" y="646">profiles, speaking chart, RSS feed</text>
+  </g>
+
+  <!-- the draft value and what is not here yet -->
+  <g font-size="12" fill="#475569">
+    <text x="30" y="520" font-size="13" font-weight="700" fill="#0f172a">Draft or final</text>
+    <text x="30" y="540">event.json says Uncorrected for a draft transcript. The loader stores</text>
+    <text x="30" y="556">that as hansard.proof (1 = draft). The fetcher fetches a day again</text>
+    <text x="30" y="572">when its listing changes, such as a draft becoming final.</text>
+
+    <text x="30" y="608" font-size="13" font-weight="700" fill="#0f172a">Not here yet</text>
+    <text x="30" y="628">Search, They Vote For You, email alerts, party data (the Hansard has none),</text>
+    <text x="30" y="644">and any schedule: nothing runs the fetch or the load on its own.</text>
+  </g>
+</svg>
