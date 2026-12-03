@@ -34,6 +34,7 @@ make update-<name>         # fetch/pull a submodule then commit the pointer bump
 make staging-deploy        # bundle exec cap staging deploy
 make production-deploy     # bundle exec cap production deploy
 make staging-parse-members / production-parse-members
+make staging-load-nsw-members / production-load-nsw-members   # load data/nsw into the database, as the line above does for the federal files
 ```
 
 - The `update-*` targets are interactive (`git add --patch`) and **commit for you**.

@@ -1,0 +1,135 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 700" width="1200" height="700" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" role="img" aria-labelledby="title desc">
+  <title id="title">Hansard pipeline</title>
+  <desc id="desc">A left-to-right pipeline: APH, origxml, rewritexml, scrapedxml, xml2db.pl, the twfy database. The proof value travels from origxml to scrapedxml to the database. TheyVoteForYou reads the scrapedxml and members folders from data.openaustralia.org.au over HTTP, saves only the divisions and their votes, and keeps the proof value in divisions.proof. parse-speeches.rb runs the chain, refresh-proof-days.rb re-runs it for days still at proof stage, and pull-xml.rb copies origxml or scrapedxml from data.openaustralia.org.au for development.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="#334155"/>
+    </marker>
+    <marker id="arrow-teal" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="#0f766e"/>
+    </marker>
+  </defs>
+  <rect width="1200" height="700" fill="#ffffff"/>
+
+  <text x="30" y="36" font-size="22" font-weight="700" fill="#0f172a">Hansard pipeline</text>
+  <text x="30" y="58" font-size="13" fill="#475569">From APH to the OpenAustralia and TheyVoteForYou databases</text>
+
+  <!-- step labels above the arrows -->
+  <g font-size="12" fill="#475569" text-anchor="middle">
+    <text x="200" y="96">download once, then cached</text>
+    <text x="200" y="112">fixes and hand patches applied</text>
+    <text x="400" y="96">HansardRewriter</text>
+    <text x="400" y="112">days from 2011-05-10 on</text>
+    <text x="600" y="88">HansardParser</text>
+    <text x="600" y="104">speeches, headings, divisions</text>
+    <text x="600" y="120">speaker lookup (people CSVs)</text>
+    <text x="800" y="104">reads the files</text>
+    <text x="1000" y="96">inserts new rows,</text>
+    <text x="1000" y="112">updates changed ones</text>
+  </g>
+
+  <!-- arrows -->
+  <g stroke="#334155" stroke-width="2" fill="none" marker-end="url(#arrow)">
+    <path d="M170 185 H230"/>
+    <path d="M370 185 H430"/>
+    <path d="M570 185 H630"/>
+    <path d="M770 185 H830"/>
+    <path d="M970 185 H1030"/>
+  </g>
+
+  <!-- nodes -->
+  <g stroke-width="2">
+    <rect x="30" y="150" width="140" height="70" rx="8" fill="#e2e8f0" stroke="#475569"/>
+    <rect x="230" y="150" width="140" height="70" rx="8" fill="#ccfbf1" stroke="#0f766e"/>
+    <rect x="430" y="150" width="140" height="70" rx="8" fill="#ccfbf1" stroke="#0f766e"/>
+    <rect x="630" y="150" width="140" height="70" rx="8" fill="#ccfbf1" stroke="#0f766e"/>
+    <rect x="830" y="150" width="140" height="70" rx="8" fill="#ede9fe" stroke="#6d28d9"/>
+    <rect x="1030" y="150" width="140" height="70" rx="8" fill="#0f172a" stroke="#0f172a"/>
+  </g>
+  <g font-size="18" font-weight="700" text-anchor="middle" fill="#0f172a">
+    <text x="100" y="192">APH</text>
+    <text x="300" y="192">origxml</text>
+    <text x="500" y="192">rewritexml</text>
+    <text x="700" y="192">scrapedxml</text>
+    <text x="900" y="192">xml2db.pl</text>
+    <text x="1100" y="186" fill="#ffffff">twfy</text>
+    <text x="1100" y="206" fill="#ffffff">database</text>
+  </g>
+
+  <!-- what each node is -->
+  <g font-size="12" fill="#475569" text-anchor="middle">
+    <text x="100" y="244">parlinfo.aph.gov.au</text>
+    <text x="100" y="260">"View/Save XML"</text>
+    <text x="300" y="244">origxml/</text>
+    <text x="300" y="260">&lt;house&gt;_debates/DATE.xml</text>
+    <text x="500" y="244">rewritexml/</text>
+    <text x="500" y="260">&lt;house&gt;_debates/DATE.xml</text>
+    <text x="700" y="244">scrapedxml/</text>
+    <text x="700" y="260">&lt;house&gt;_debates/DATE.xml</text>
+    <text x="900" y="244">scripts/xml2db.pl</text>
+    <text x="900" y="260">--from --to --debates</text>
+    <text x="900" y="276">--senatedebates</text>
+    <text x="1100" y="244">hansard, epobject,</text>
+    <text x="1100" y="260">gidredirect</text>
+  </g>
+
+  <!-- the proof value -->
+  <g font-size="12" text-anchor="middle">
+    <path d="M300 300 V320 H1100 V300" stroke="#d97706" stroke-width="2" stroke-dasharray="6 4" fill="none"/>
+    <path d="M700 300 V320" stroke="#d97706" stroke-width="2" stroke-dasharray="6 4" fill="none"/>
+    <rect x="215" y="332" width="170" height="26" rx="13" fill="#fef3c7" stroke="#d97706"/>
+    <text x="300" y="349" fill="#78350f">&lt;proof&gt;1&lt;/proof&gt;</text>
+    <rect x="610" y="332" width="180" height="26" rx="13" fill="#fef3c7" stroke="#d97706"/>
+    <text x="700" y="349" fill="#78350f">&lt;debates proof="1"&gt;</text>
+    <rect x="1015" y="332" width="170" height="26" rx="13" fill="#fef3c7" stroke="#d97706"/>
+    <text x="1100" y="349" fill="#78350f">hansard.proof</text>
+  </g>
+  <text x="30" y="337" font-size="13" font-weight="700" fill="#78350f">The proof value</text>
+  <text x="30" y="355" font-size="12" fill="#475569">1 = draft, 0 = final,</text>
+  <text x="30" y="371" font-size="12" fill="#475569">none = unknown</text>
+
+  <!-- where a draft gets stuck -->
+  <text x="300" y="386" font-size="12" text-anchor="middle" fill="#78350f">cached once: stays a draft</text>
+  <text x="300" y="402" font-size="12" text-anchor="middle" fill="#78350f">until it is downloaded again</text>
+
+  <!-- TheyVoteForYou branch: leaves the scrapedxml arrow, which is served on data.openaustralia.org.au -->
+  <path d="M800 185 V440" stroke="#0f766e" stroke-width="2" stroke-dasharray="6 4" fill="none" marker-end="url(#arrow-teal)"/>
+  <g stroke-width="2">
+    <rect x="540" y="440" width="270" height="76" rx="8" fill="#ccfbf1" stroke="#0f766e"/>
+    <rect x="870" y="440" width="150" height="76" rx="8" fill="#ede9fe" stroke="#6d28d9"/>
+    <rect x="1050" y="440" width="120" height="76" rx="8" fill="#0f172a" stroke="#0f172a"/>
+  </g>
+  <g stroke="#334155" stroke-width="2" fill="none" marker-end="url(#arrow)">
+    <path d="M810 478 H865"/>
+    <path d="M1020 478 H1045"/>
+  </g>
+  <g font-size="12" text-anchor="middle" fill="#475569">
+    <text x="675" y="464" font-size="14" font-weight="700" fill="#0f172a">data.openaustralia.org.au</text>
+    <text x="675" y="482">scrapedxml/&lt;house&gt;_debates/DATE.xml</text>
+    <text x="675" y="498">members/people.xml, divisions.xml,</text>
+    <text x="675" y="512">ministers.xml and the member files</text>
+    <text x="945" y="470" font-size="14" font-weight="700" fill="#0f172a">DataLoader</text>
+    <text x="945" y="488">saves only the divisions</text>
+    <text x="945" y="504">and their votes</text>
+    <text x="1110" y="474" font-size="13" font-weight="700" fill="#ffffff">TheyVoteForYou</text>
+    <text x="1110" y="494" font-size="13" font-weight="700" fill="#ffffff">database</text>
+  </g>
+  <rect x="1040" y="524" width="140" height="26" rx="13" fill="#fef3c7" stroke="#d97706"/>
+  <text x="1110" y="541" font-size="12" text-anchor="middle" fill="#78350f">divisions.proof</text>
+  <text x="30" y="466" font-size="13" font-weight="700" fill="#0f766e">TheyVoteForYou.org.au</text>
+  <text x="30" y="486" font-size="12" fill="#475569">reads scrapedxml (the parsed output) and members/,</text>
+  <text x="30" y="502" font-size="12" fill="#475569">over HTTP, never origxml or rewritexml,</text>
+  <text x="30" y="518" font-size="12" fill="#475569">and keeps only the divisions, not the speeches</text>
+
+  <!-- what runs it -->
+  <g stroke-width="2" fill="none">
+    <path d="M30 556 V566 H1170 V556" stroke="#0f766e"/>
+    <path d="M230 596 V606 H1170 V596" stroke="#6d28d9" stroke-dasharray="6 4"/>
+    <path d="M230 636 V646 H770 V636" stroke="#475569"/>
+  </g>
+  <g font-size="13" fill="#0f172a" text-anchor="middle">
+    <text x="600" y="584"><tspan font-weight="700">parse-speeches.rb</tspan> runs every step, then calls xml2db.pl once (cron: morningupdate, weekdays)</text>
+    <text x="700" y="624"><tspan font-weight="700">refresh-proof-days.rb</tspan> downloads days still at proof stage again, then re-runs the rest and reloads them</text>
+    <text x="500" y="670"><tspan font-weight="700">pull-xml.rb</tspan> copies origxml or scrapedxml from data.openaustralia.org.au, for development</text>
+  </g>
+</svg>
