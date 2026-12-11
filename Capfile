@@ -71,7 +71,6 @@ namespace :deploy do
         'twfy/www/docs/images/mps' => "#{shared_path}/images/mps",
         'twfy/www/docs/images/mpsL' => "#{shared_path}/images/mpsL",
         'twfy/www/docs/images/mpsXL' => "#{shared_path}/images/mpsXL",
-        'twfy/www/docs/regmem/scan' => "#{shared_path}/regmem_scan",
         'twfy/www/docs/rss/mp' => "#{shared_path}/rss/mp",
         'twfy/www/docs/debates/debates.rss' => "#{shared_path}/rss/senate.rss",
         'twfy/www/docs/senate/senate.rss' => "#{shared_path}/rss/senate.rss"
