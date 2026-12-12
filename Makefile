@@ -1,5 +1,6 @@
 .PHONY: production check-submodules init-bundle init-submodules production-deploy \
-		production-parse-members staging-deploy staging-parse-members update-openaustralia-parser update-perllib \
+		production-load-nsw-members production-parse-members staging-deploy staging-load-nsw-members \
+		staging-parse-members update-openaustralia-parser update-perllib \
 		update-phplib update-rblib update-shlib update-submodules update-twfy
 
 ALL: init-submodules init-bundle
@@ -39,6 +40,12 @@ staging-parse-members: .bundle/bundle-installed
 
 production-parse-members: .bundle/bundle-installed
 	bundle exec cap production parse:members
+
+staging-load-nsw-members: .bundle/bundle-installed
+	bundle exec cap staging parse:nsw_members
+
+production-load-nsw-members: .bundle/bundle-installed
+	bundle exec cap production parse:nsw_members
 
 init-submodules:
 	git submodule update --init
