@@ -38,7 +38,7 @@ PHP's `error_log` is not set on the server (`log_errors` is on and `display_erro
 
 ## How you find out something failed
 
-- **Sentry cron monitors** raise an issue if a job misses its check-in or fails, and Sentry sends it to the team's alert channel. A newly added monitor needs its detector attached to a workflow by hand, or its failures alert nobody (`docs/monitoring.md` in the infrastructure repository explains how).
+- **Sentry cron monitors** raise an issue if a job misses its check-in or fails, and Sentry sends it to the team's alert channel. A newly added monitor needs its detector attached to a workflow by hand, or its failures alert nobody (the `operations/monitoring` wiki page in the infrastructure repository explains how).
 - **Sentry errors** from the PHP site and the parser (`SENTRY_DSN` in `conf/general` and the parser configuration).
 - **An uptime monitor** on the home page.
 - **Host alerts** from New Relic for CPU, memory, disk and a host that stops reporting.
@@ -116,7 +116,7 @@ Use `pstree -p <wrapper pid>` to find the worker, `kill <worker pid>`, then chec
 
 ## Symptom: the host is down, or slow
 
-Follow `docs/monitoring.md` in the infrastructure repository. It has generic runbooks for "site down" and "CPU alert".
+Follow the `operations/monitoring` wiki page in the infrastructure repository. It has generic runbooks for "site down" and "CPU alert".
 The index job can use around 1.6 GB of memory, so the server has swap (a 1 GB swap file, with about 100 MB in use when checked). Memory alerts during indexing are not necessarily a fault.
 The server has two disks, `/` (61% used) and `/data` (73% used). Check `df -h` first on a disk alert.
 
