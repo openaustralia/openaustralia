@@ -162,7 +162,7 @@ namespace :parse do
     on roles(:app) do
       # The command reads data/nsw in the parser, which sits beside twfy in the release.
       within "#{current_path}/twfy" do
-        execute :php, 'artisan', 'hansard:load-nsw-members', '../openaustralia-parser/data/nsw'
+        execute :php, 'artisan', 'hansard:load-state-members', 'nsw', '../openaustralia-parser/data/nsw'
       end
     end
   end
