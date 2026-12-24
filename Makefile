@@ -1,5 +1,5 @@
 .PHONY: production check-submodules init-bundle init-submodules production-deploy \
-		production-load-nsw-members production-parse-members staging-deploy staging-load-nsw-members \
+		production-parse-members staging-deploy \
 		staging-parse-members update-openaustralia-parser update-perllib \
 		update-phplib update-rblib update-shlib update-submodules update-twfy
 
@@ -41,11 +41,15 @@ staging-parse-members: .bundle/bundle-installed
 production-parse-members: .bundle/bundle-installed
 	bundle exec cap production parse:members
 
-staging-load-nsw-members: .bundle/bundle-installed
-	bundle exec cap staging parse:nsw_members
+# One per state, e.g. make staging-load-vic-members (see parse:<state>_members in the Capfile).
+STATES = act nsw nt sa tas vic wa
+.PHONY: $(STATES:%=staging-load-%-members) $(STATES:%=production-load-%-members)
 
-production-load-nsw-members: .bundle/bundle-installed
-	bundle exec cap production parse:nsw_members
+$(STATES:%=staging-load-%-members): staging-load-%-members: .bundle/bundle-installed
+	bundle exec cap staging parse:$*_members
+
+$(STATES:%=production-load-%-members): production-load-%-members: .bundle/bundle-installed
+	bundle exec cap production parse:$*_members
 
 init-submodules:
 	git submodule update --init

@@ -157,12 +157,15 @@ namespace :parse do
     end
   end
 
-  desc 'Load the NSW members files into OpenAustralia'
-  task :nsw_members do
-    on roles(:app) do
-      # The command reads data/nsw in the parser, which sits beside twfy in the release.
-      within "#{current_path}/twfy" do
-        execute :php, 'artisan', 'hansard:load-state-members', 'nsw', '../openaustralia-parser/data/nsw'
+  # The states hansard:load-state-members accepts, each with its members files in the parser's data/<state>.
+  %w[act nsw nt sa tas vic wa].each do |state|
+    desc "Load the #{state.upcase} members files into OpenAustralia"
+    task :"#{state}_members" do
+      on roles(:app) do
+        # The command reads data/<state> in the parser, which sits beside twfy in the release.
+        within "#{current_path}/twfy" do
+          execute :php, 'artisan', 'hansard:load-state-members', state, "../openaustralia-parser/data/#{state}"
+        end
       end
     end
   end
