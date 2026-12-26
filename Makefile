@@ -1,6 +1,6 @@
 .PHONY: production check-submodules init-bundle init-submodules production-deploy \
-		production-parse-members staging-deploy \
-		staging-parse-members update-openaustralia-parser update-perllib \
+		production-parse-members production-publish-state-members staging-deploy \
+		staging-parse-members staging-publish-state-members update-openaustralia-parser update-perllib \
 		update-phplib update-rblib update-shlib update-submodules update-twfy
 
 ALL: init-submodules init-bundle
@@ -40,6 +40,13 @@ staging-parse-members: .bundle/bundle-installed
 
 production-parse-members: .bundle/bundle-installed
 	bundle exec cap production parse:members
+
+# Writes XML for data.openaustralia.org.au. The load targets below fill the database instead.
+staging-publish-state-members: .bundle/bundle-installed
+	bundle exec cap staging parse:state_members
+
+production-publish-state-members: .bundle/bundle-installed
+	bundle exec cap production parse:state_members
 
 # One per state, e.g. make staging-load-vic-members (see parse:<state>_members in the Capfile).
 STATES = act nsw nt sa tas vic wa

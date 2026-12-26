@@ -157,6 +157,15 @@ namespace :parse do
     end
   end
 
+  desc "Publish every state's members files as XML, without loading a database"
+  task :state_members do
+    on roles(:app) do
+      within current_path do
+        execute 'openaustralia-parser/bin/run', 'parse-state-members.rb'
+      end
+    end
+  end
+
   # The states hansard:load-state-members accepts, each with its members files in the parser's data/<state>.
   %w[act nsw nt sa tas vic wa].each do |state|
     desc "Load the #{state.upcase} members files into OpenAustralia"

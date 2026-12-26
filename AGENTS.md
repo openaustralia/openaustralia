@@ -36,6 +36,8 @@ make production-deploy     # bundle exec cap production deploy
 make staging-parse-members / production-parse-members
 make staging-load-<state>-members / production-load-<state>-members   # load data/<state> into the database, as the line above
                            # does for the federal files (act, nsw, nt, sa, tas, vic, wa)
+make staging-publish-state-members / production-publish-state-members   # write every state's members XML into
+                           # members/<state>/ on the server, without loading the database
 ```
 
 - The `update-*` targets are interactive (`git add --patch`) and **commit for you**.

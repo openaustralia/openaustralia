@@ -103,6 +103,11 @@ To deploy the main branch to ([Production](https://www.openaustralia.org.au/)):
   make production-parse-members
 ```
 
+To publish the state members files as XML on `data.openaustralia.org.au`, after deploying a change to them:
+```bash
+  make production-publish-state-members
+```
+
 For other things, like attempting to parse a day's speeches after a parsing error, you'll need to log into the server to run the script(s) manually.
 
 ### PHP / Composer dependencies (twfy)
