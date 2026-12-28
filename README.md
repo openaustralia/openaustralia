@@ -18,7 +18,6 @@
 <p align="center">
   <a href="https://github.com/openaustralia/openaustralia/commits/main"><img src="https://img.shields.io/github/last-commit/openaustralia/openaustralia?style=flat-square&amp;color=0f766e" alt="Date of the last commit"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/licence-AGPL--3.0-26343b?style=flat-square" alt="Licence: AGPL 3.0"></a>
-  <a href="#contributing"><img src="https://img.shields.io/badge/contributions-welcome-0f766e?style=flat-square" alt="Contributions welcome"></a>
 </p>
 
 ## Introduction
