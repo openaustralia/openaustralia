@@ -100,4 +100,4 @@ We owe a great debt to a UK charity, [mySociety](https://www.mysociety.org), whi
 
 ## Licence
 
-Copyright OpenAustralia Foundation Limited. Licensed under the Affero GPL. See the [LICENSE](LICENSE) file for more details.
+Licensed under the Affero GPL. See the [LICENSE](LICENSE) file for more details.
