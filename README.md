@@ -94,7 +94,7 @@ We're powered by donations from people like you. Your donations keep OpenAustral
 
 ## Credits
 
-We owe a great debt to a UK charity, [mySociety](https://www.mysociety.org), which built [TheyWorkForYou](https://www.theyworkforyou.com/), which this site is based on.
+We owe a great debt to [mySociety](https://www.mysociety.org), which built [TheyWorkForYou](https://www.theyworkforyou.com/), which this site is based on.
 
 <a id="copyright--license"></a>
 
