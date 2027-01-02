@@ -129,8 +129,6 @@ What each library prints when it fails, so a bad bump can be recognised:
 ## Known gaps
 
 - The Capfile links `current/searchdb` to `shared/shared/search/searchdb`, which does not exist on either stage, so the link dangles. Nothing uses it: `XAPIANDB` is `shared/search/searchdb`. Checked on the server. See [Search index](search-index.md).
-- The Capfile links both `debates/debates.rss` and `senate/senate.rss` to `shared/rss/senate.rss`, and `shared/rss` holds only that file and `mp/`.
-  `make_rss.pl` writes the House feed and then the Senate feed through those links, so **the House of Representatives feed is overwritten by the Senate feed**. Checked on the server and in `twfy/scripts/make_rss.pl`.
 - The Capfile comment says `repo_path` is never populated. It is: the stock `git:update` still maintains a mirror at `shared/repo`.
 - `deploy:setup_db` loads `db/schema.sql` into the `:db` role. No server has that role, so it does nothing. Do not use it.
 - The `sentry:release` comment says twfy's `init.php` reads `twfy/REVISION`. At the pinned `twfy`, it does not, so PHP errors carry no release in Sentry. The parser reads the release-root `REVISION` (the umbrella commit), while `sentry:release` names the release by the `twfy` commit, so the two do not match.
