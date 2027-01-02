@@ -19,9 +19,9 @@ repository; what belongs here is deployment, submodule pointer bumps, and cross-
   deployed runtime is defined by the parser submodule: `config/deploy.rb` reads
   `openaustralia-parser/.ruby-version` and uses `openaustralia-parser/Gemfile`; PHP dependencies come from
   `twfy/composer.json` via capistrano-composer.
-- This repository is not a development environment. The README points to `twfy`'s own Docker Compose setup
-  (`twfy/README.md`: `make dependencies` → `make docker` → `make docker-db-migrate` → `make docker-db-seed` →
-  `make docker-run`) for working on the web app, and to the parser submodule's own README for the parser.
+- This repository is not a development environment. To work on the web app, use `twfy`'s Docker Compose stack
+  (`twfy/README.md`: `make up`, then `make docker-db-seed` and `make xapian-index-docker`). For the parser, see its own
+  README.
 
 ## Commands
 
